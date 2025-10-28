@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level Devil++ Prototype</title>
+  <style>
+    :root{ --bg:#0e0f13; --fg:#e6edf3; --panel:#1f2430; --panel2:#2a3242; --stroke:#30384a; --ok:#34d399; --warn:#ffd166; --danger:#ff4d6d; --muted:#94a3b8; --accent:#60a5fa; }
+    html,body{ height:100%; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, Arial, sans-serif; }
+    .wrap { display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 0 24px; }
+    .hud { position: relative; z-index: 10; display: flex; gap: 12px; align-items: center; flex-wrap:wrap; }
+    .hud .pill { background: var(--panel); border: 1px solid var(--stroke); padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+    .hud button { background: var(--panel2); color: var(--fg); border: 1px solid #3b475e; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 600; }
+    .hud button:hover { background: #35425a; }
+    .hud .right { display:flex; gap:8px; }
+    canvas { display: block; margin: 0 auto; background: linear-gradient(180deg, #0f1320 0%, #0b0e18 100%); border: 1px solid #22293a; border-radius: 10px; }
+    .footer { opacity: .7; font-size: 12px; }
+  </style>
+  <script src="https://unpkg.com/react@17/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const WIDTH = 960; const HEIGHT = 540;
+    class SeedRNG { constructor(seed){ this.seed = seed>>>0;} next(){ let x=this.seed; x^=x<<13; x^=x>>>17; x^=x<<5; this.seed=x>>>0; return (this.seed&0xffffffff)/0x100000000;} range(a,b){return a+(b-a)*this.next();} shuffle(arr){ for(let i=arr.length-1;i>0;i--){const j=Math.floor(this.range(0,i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];} return arr;} }
+    const jaccard=(a,b)=>{ if(!a.length||!b.length) return 0; const A=new Set(a),B=new Set(b); let inter=0; for(const x of A) if(B.has(x)) inter++; const uni=new Set([...A,...B]).size; return inter/Math.max(1,uni); };
+    class Player{ constructor(){ this.x=80; this.y=0; this.w=20; this.h=28; this.vx=0; this.vy=0; this.onGround=false; this.invertUntil=0;} }
+    const ChunkLib={
+      ChunkA(rng,ox,oy){ const plats=[{x:ox+0,y:oy+400,w:960,h:20},{x:ox+260,y:oy+320,w:160,h:12},{x:ox+500,y:oy+260,w:160,h:12}]; const spikeAnchors=[{x:ox+300,y:oy+388},{x:ox+540,y:oy+248}]; const platAnchors=[{x:ox+360,y:oy+308},{x:ox+600,y:oy+248}]; const checkpoints=[{x:ox+480,y:oy+360}]; return {id:'A',plats,spikeAnchors,platAnchors,checkpoints,exit:{x:ox+900,y:oy+360}}; },
+      ChunkB(rng,ox,oy){ const plats=[{x:ox+0,y:oy+420,w:960,h:20},{x:ox+180,y:oy+360,w:120,h:12},{x:ox+420,y:oy+300,w:120,h:12},{x:ox+660,y:oy+240,w:120,h:12}]; const spikeAnchors=[{x:ox+210,y:oy+348},{x:ox+450,y:oy+288},{x:ox+690,y:oy+228}]; const platAnchors=[{x:ox+300,y:oy+348},{x:ox+540,y:oy+288}]; const checkpoints=[{x:ox+660,y:oy+320}]; return {id:'B',plats,spikeAnchors,platAnchors,checkpoints,exit:{x:ox+900,y:oy+380}}; },
+      ChunkC(rng,ox,oy){ const plats=[{x:ox+0,y:oy+410,w:960,h:20},{x:ox+300,y:oy+350,w:160,h:12},{x:ox+560,y:oy+330,w:160,h:12},{x:ox+760,y:oy+300,w:120,h:12}]; const spikeAnchors=[{x:ox+340,y:oy+338},{x:ox+600,y:oy+318}]; const platAnchors=[{x:ox+460,y:oy+338},{x:ox+720,y:oy+288}]; const checkpoints=[{x:ox+300,y:oy+340}]; return {id:'C',plats,spikeAnchors,platAnchors,checkpoints,exit:{x:ox+900,y:oy+370}}; }
+    };
+    function injectHazards(rng,chunk,dm=1.65,tt=0.85){ const hz=[]; const sc=Math.max(0,Math.min(chunk.spikeAnchors.length,Math.round(chunk.spikeAnchors.length*Math.min(0.3*dm,0.95)))); const pc=Math.max(0,Math.min(chunk.platAnchors.length,Math.round(chunk.platAnchors.length*Math.min(0.25*dm,0.90)))); const s=[...chunk.spikeAnchors]; const p=[...chunk.platAnchors]; new SeedRNG(rng.seed).shuffle(s); new SeedRNG(rng.seed^0x9e3779b9).shuffle(p); for(let i=0;i<sc;i++) hz.push({type:'spike',x:s[i].x,y:s[i].y,popDelay:200+rng.range(0,800)*tt,active:150+rng.range(0,350)*tt}); for(let i=0;i<pc;i++) hz.push({type:'fakeplat',x:p[i].x,y:p[i].y,collapseDelay:80+rng.range(0,300)*tt,respawn:1800+rng.range(0,1700),fakeRatio:0.4+rng.range(0,0.4)}); if(rng.next()<Math.min(0.35*dm,0.8)) hz.push({type:'wind',x:chunk.exit.x-400,y:chunk.exit.y-60,strength: rng.range(250,600),period: rng.range(600,1600)}); return hz; }
+    function buildSequence(rng,lastIds){ const libs=[ChunkLib.ChunkA,ChunkLib.ChunkB,ChunkLib.ChunkC]; let tries=0,seq=[],ids=[]; do { const bag=[...libs]; new SeedRNG(rng.seed^0x85ebca6b).shuffle(bag); seq=[]; ids=[]; let ox=0,oy=0; for(let i=0;i<3;i++){ const fn=bag[i%bag.length]; const c=fn(rng,ox,oy); seq.push(c); ids.push(c.id); ox+=960; } tries++; } while(jaccard(ids,lastIds)>0.65 && tries<20); return {seq,ids}; }
+    const overlap=(a,b)=>!(a.x+a.w<b.x||a.x>b.x+b.w||a.y+a.h<b.y||a.y>b.y+b.h);
+
+    function App(){
+      const [paused,setPaused]=React.useState(false); const [deaths,setDeaths]=React.useState(0); const [seed,setSeed]=React.useState(Date.now()|0); const [elapsed,setElapsed]=React.useState(0); const [finished,setFinished]=React.useState(false); const [checkpointed,setCheckpointed]=React.useState(false); const canvasRef=React.useRef(null); const lastIdsRef=React.useRef([]); const savedSpawnRef=React.useRef({x:60,y:50});
+      React.useEffect(()=>{ const canvas=document.createElement('canvas'); canvas.width=WIDTH; canvas.height=HEIGHT; canvasRef.current.appendChild(canvas); const ctx=canvas.getContext('2d'); let keys=new Set(); const kd=(e)=>{keys.add(e.key); if(e.key.toLowerCase()==='p') setPaused(p=>!p); if(e.key.toLowerCase()==='r') resetRun();}; const ku=(e)=>{keys.delete(e.key);}; window.addEventListener('keydown',kd); window.addEventListener('keyup',ku);
+        let rng=new SeedRNG(seed); let player=new Player(); let gravity=1.035; let moveSpeed=2.86; let jump=9.5;
+        function regenLevel(){ rng=new SeedRNG(((Date.now() ^ deaths ^ seed)>>>0)); const built=buildSequence(rng,lastIdsRef.current); lastIdsRef.current=built.ids; const chunks=built.seq; const plats=chunks.flatMap(c=>c.plats.map(p=>({...p}))); const hazards=chunks.flatMap(c=>injectHazards(rng,c)); const checkpoints=chunks.flatMap(c=>c.checkpoints||[]); const exit=chunks.length?chunks[chunks.length-1].exit:{x:WIDTH-30,y:360}; return {plats,hazards,chunks,checkpoints,exit}; }
+        let world=regenLevel(); function resetSpawn(){ player.x=savedSpawnRef.current.x; player.y=savedSpawnRef.current.y; player.vx=0; player.vy=0; player.onGround=false; }
+        resetSpawn(); setFinished(false); setElapsed(0);
+        function resetRun(){ setDeaths(0); setFinished(false); setElapsed(0); setCheckpointed(false); savedSpawnRef.current={x:60,y:50}; world=regenLevel(); resetSpawn(); flashTimer=250; }
+        function kill(){ setDeaths(d=>d+1); world=regenLevel(); resetSpawn(); flashTimer=250; }
+        let last=performance.now(); let raf=0; let flashTimer=0;
+        function loop(t){ raf=requestAnimationFrame(loop); const dt=Math.min(32,t-last); last=t; if(!paused&&!finished) setElapsed(v=>v+dt);
+          if(paused||finished){ draw(ctx,world,player,{paused,finished,flashTimer,elapsed,deaths,checkpointed}); return; }
+          let left=keys.has('ArrowLeft')||keys.has('a'); let right=keys.has('ArrowRight')||keys.has('d'); const inverted=performance.now()<player.invertUntil; if(inverted){ [left,right]=[right,left]; }
+          player.vx=(right?moveSpeed:0)-(left?moveSpeed:0); player.vy+=gravity; if((keys.has(' ')||keys.has('ArrowUp')||keys.has('w'))&&player.onGround) player.vy=-jump;
+          player.x+=player.vx; player.y+=player.vy; player.onGround=false; const pr={x:player.x-10,y:player.y-14,w:20,h:28};
+          for(const p of world.plats){ const r={x:p.x,y:p.y,w:p.w,h:p.h}; if(overlap(pr,r)){ if(player.vy>0 && pr.y+pr.h-player.vy<=r.y+2){ player.y=r.y-(pr.h/2); player.vy=0; player.onGround=true; } } }
+          for(const h of world.hazards){ if(h.type==='spike'){ h._t=(h._t||0)+dt; const active=h._t>h.popDelay && h._t<(h.popDelay+h.active); if(active){ const s={x:h.x-8,y:h.y-12,w:16,h:16}; if(overlap(pr,s)) kill(); } } else if(h.type==='fakeplat'){ const r={x:h.x-40,y:h.y,w:80,h:8}; const on=overlap(pr,r); h._stepped=h._stepped||false; if(on&&!h._stepped){ h._stepped=true; h._t=0; h._isFake=(h._isFake??(Math.random()<h.fakeRatio)); } if(h._stepped){ h._t+=dt; if(h._isFake && h._t>h.collapseDelay){ if(on) kill(); } if(h._t>h.respawn){ h._stepped=false; h._t=0; h._isFake=(Math.random()<h.fakeRatio); } } } else if(h.type==='wind'){ h._t=(h._t||0)+dt; const pulse=0.5+0.5*Math.sin((Math.PI*2)*(h._t/h.period)); player.x+=(h.strength*pulse)*(dt/1000)*0.25; const area={x:h.x-120,y:h.y-80,w:240,h:140}; if(overlap(pr,area)&&Math.random()<0.002){ player.invertUntil=performance.now()+1500; } } }
+          for(const cp of world.checkpoints){ const c={x:cp.x-8,y:cp.y-24,w:16,h:32}; if(!cp._active && overlap(pr,c)){ cp._active=true; savedSpawnRef.current={x:cp.x,y:cp.y-30}; setCheckpointed(true); } }
+          const goal={x:world.exit.x-8,y:world.exit.y-24,w:16,h:32}; if(overlap(pr,goal)) setFinished(true);
+          if(player.y>HEIGHT+120) kill(); if(flashTimer>0) flashTimer-=dt; draw(ctx,world,player,{paused,finished,flashTimer,elapsed,deaths,checkpointed}); }
+        function draw(ctx,world,player,ui){ const {paused,finished,flashTimer,elapsed,deaths,checkpointed}=ui; ctx.clearRect(0,0,WIDTH,HEIGHT);
+          ctx.strokeStyle='#141a27'; ctx.lineWidth=1; ctx.beginPath(); for(let x=0;x<WIDTH;x+=32){ctx.moveTo(x,0);ctx.lineTo(x,HEIGHT);} for(let y=0;y<HEIGHT;y+=32){ctx.moveTo(0,y);ctx.lineTo(WIDTH,y);} ctx.stroke();
+          for(let i=0;i<3;i++){ ctx.fillStyle=`rgba(96,165,250,${0.05*(i+1)})`; ctx.fillRect(0,80+i*120,WIDTH,4);} 
+          for(const p of world.plats){ ctx.fillStyle='#2b3345'; ctx.fillRect(p.x,p.y,p.w,p.h); ctx.fillStyle='#1f2636'; for(let sx=p.x;sx<p.x+p.w;sx+=14){ ctx.fillRect(sx,p.y+Math.sin(sx*0.05)*1+2,6,2);} ctx.strokeStyle='#334055'; ctx.strokeRect(p.x+0.5,p.y+0.5,p.w-1,p.h-1);} 
+          for(const h of world.hazards){ if(h.type==='spike'){ const t=(h._t||0); const active=t>h.popDelay && t<(h.popDelay+h.active); ctx.fillStyle=active?'#ff4d6d':'#6b7280'; ctx.beginPath(); ctx.moveTo(h.x-8,h.y); ctx.lineTo(h.x,h.y-16); ctx.lineTo(h.x+8,h.y); ctx.closePath(); ctx.fill(); if(!active){ ctx.strokeStyle='#ff4d6d55'; ctx.beginPath(); ctx.moveTo(h.x-10,h.y+4); ctx.lineTo(h.x+10,h.y+4); ctx.stroke(); } } else if(h.type==='fakeplat'){ ctx.fillStyle='#8b9bb4'; ctx.fillRect(h.x-40,h.y,80,8); ctx.fillStyle='#223049'; ctx.fillRect(h.x-40,h.y+6,80,2); ctx.strokeStyle='#1a2436'; ctx.beginPath(); ctx.moveTo(h.x-20,h.y+3); ctx.lineTo(h.x-12,h.y+5); ctx.moveTo(h.x+10,h.y+3); ctx.lineTo(h.x+16,h.y+5); ctx.stroke(); } else if(h.type==='wind'){ ctx.strokeStyle='#60a5fa'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(h.x-40,h.y); ctx.quadraticCurveTo(h.x,h.y-30,h.x+40,h.y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(h.x-20,h.y+16); ctx.quadraticCurveTo(h.x,h.y-10,h.x+60,h.y+16); ctx.stroke(); } }
+          for(const cp of world.checkpoints){ ctx.fillStyle=cp._active?'#3b82f6':'#2563eb'; ctx.fillRect(cp.x-2,cp.y-24,4,28); ctx.beginPath(); ctx.moveTo(cp.x+2,cp.y-22); ctx.lineTo(cp.x+18,cp.y-16); ctx.lineTo(cp.x+2,cp.y-10); ctx.closePath(); ctx.fill(); }
+          ctx.fillStyle='#34d399'; ctx.fillRect(world.exit.x-2,world.exit.y-24,4,28); ctx.beginPath(); ctx.moveTo(world.exit.x+2,world.exit.y-22); ctx.lineTo(world.exit.x+20,world.exit.y-16); ctx.lineTo(world.exit.x+2,world.exit.y-10); ctx.closePath(); ctx.fill();
+          const inverted=performance.now()<player.invertUntil; ctx.save(); ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(player.x,player.y+16,12,4,0,0,Math.PI*2); ctx.fill(); ctx.fillStyle=inverted?'#ffd166':'#e2e8f0'; ctx.fillRect(player.x-10,player.y-14,20,28); ctx.fillStyle='#94a3b8'; ctx.fillRect(player.x-10,player.y+14,20,3); ctx.restore();
+          if(flashTimer>0){ ctx.fillStyle=`rgba(255,77,109,${Math.min(0.35,flashTimer/250)})`; ctx.fillRect(0,0,WIDTH,HEIGHT);} 
+          ctx.fillStyle='rgba(17,24,39,0.55)'; ctx.fillRect(0,0,WIDTH,34); ctx.fillStyle='#e5e7eb'; ctx.font='12px system-ui'; ctx.fillText('Dificuldade: +65%',10,22); ctx.fillText(`Mortes: ${deaths}`,140,22); ctx.fillText(`Tempo: ${(elapsed/1000).toFixed(2)}s`,220,22); ctx.fillText(`Checkpoint: ${checkpointed?'Ativo':'—'}`,330,22); ctx.fillText('P: Pausar  R: Reiniciar', WIDTH-200,22);
+          if(paused){ ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.fillRect(0,0,WIDTH,HEIGHT); ctx.fillStyle='#fff'; ctx.font='bold 28px system-ui'; ctx.fillText('PAUSADO (P para retomar)', WIDTH/2-170, HEIGHT/2);} if(finished){ ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.fillRect(0,0,WIDTH,HEIGHT); ctx.fillStyle='#34d399'; ctx.font='bold 28px system-ui'; ctx.fillText('FIM DE JOGO!', WIDTH/2-100, HEIGHT/2-10); ctx.fillStyle='#e5e7eb'; ctx.font='16px system-ui'; ctx.fillText(`Tempo: ${(elapsed/1000).toFixed(2)}s`, WIDTH/2-60, HEIGHT/2+20);} }
+        requestAnimationFrame(loop);
+        return ()=>{ cancelAnimationFrame(raf); window.removeEventListener('keydown',kd); window.removeEventListener('keyup',ku); };
+      },[]);
+      return React.createElement('div',{className:'wrap'},
+        React.createElement('div',{className:'hud'},
+          React.createElement('span',{className:'pill'},'Level Devil++ (Protótipo)'),
+          React.createElement('div',{className:'right'}, React.createElement('button',{onClick:()=>setPaused(p=>!p),title:'P'},'Pausar/Retomar'))
+        ),
+        React.createElement('div',{ref: (el)=>{ if(el&&!el.hasChildNodes()){ const c=document.createElement('canvas'); c.width=WIDTH; c.height=HEIGHT; el.appendChild(c);} }}),
+        React.createElement('div',{className:'footer'},'Controles: A/D ou setas para mover • W/↑/Espaço para pular • P para Pausa • R para reiniciar')
+      );
+    }
+    ReactDOM.render(React.createElement(App), document.getElementById('root'));
+  </script>
+</body>
+</html>
