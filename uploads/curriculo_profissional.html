@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onã Gabriel Pires da Silva - Currículo Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            margin: 1.5cm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .header .title {
+            font-size: 16px;
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .summary {
+            text-align: justify;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .skill-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+
+        .skill-item strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .skill-item span {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .experience-item, .project-item, .education-item {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .experience-header, .project-header, .education-header {
+            margin-bottom: 10px;
+        }
+
+        .job-title, .project-title, .degree-title {
+            font-size: 16px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .company, .project-type, .institution {
+            font-size: 14px;
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .date-location {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 3px;
+        }
+
+        .tech-stack {
+            background: #ecf0f1;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-top: 10px;
+            color: #34495e;
+        }
+
+        .tech-stack strong {
+            color: #2c3e50;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .certifications-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .certifications-list li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .certifications-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .language-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #e1e8ed;
+        }
+
+        .language-item strong {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .language-item .level {
+            color: #3498db;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .language-item .description {
+            color: #7f8c8d;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .activities-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .activities-list li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .activities-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        .additional-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .additional-info p {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .additional-info strong {
+            color: #2c3e50;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            a {
+                color: #333;
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>ONÃ GABRIEL PIRES DA SILVA</h1>
+        <div class="title">Desenvolvedor Full Stack | Especialista em Cloud Computing & DevOps</div>
+        <div class="contact-info">
+            <span>📍 São Paulo, SP</span>
+            <span>📱 +55 (11) 98180-7065</span>
+            <span>✉️ <a href="mailto:onagabrielpires03@gmail.com">onagabrielpires03@gmail.com</a></span>
+            <span>💼 <a href="https://linkedin.com/in/onã-gabriel-pires-da-silva-6a35a4288" target="_blank">LinkedIn</a></span>
+            <span>💻 <a href="https://github.com/onagbrl" target="_blank">GitHub</a></span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">RESUMO PROFISSIONAL</h2>
+        <div class="summary">
+            Desenvolvedor Full Stack altamente motivado com sólida experiência em tecnologias modernas de desenvolvimento web e cloud computing. Expertise em arquiteturas escaláveis, microserviços e práticas DevOps. Histórico comprovado de entrega de soluções inovadoras com foco em performance, segurança e experiência do usuário. Profissional proativo com forte capacidade analítica e paixão por resolver problemas complexos através da tecnologia.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">COMPETÊNCIAS TÉCNICAS</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <strong>Linguagens de Programação</strong>
+                <span><strong>Avançado:</strong> JavaScript/TypeScript, Python, SQL | <strong>Intermediário:</strong> HTML5, CSS3, Bash/Shell, Java, C++</span>
+            </div>
+            <div class="skill-item">
+                <strong>Frontend Development</strong>
+                <span>React.js, Next.js, Redux, Tailwind CSS, Material-UI, Responsive Design, PWA, Performance Optimization</span>
+            </div>
+            <div class="skill-item">
+                <strong>Backend Development</strong>
+                <span>Node.js, Express.js, NestJS, RESTful APIs, GraphQL, Microservices Architecture, API Design & Security</span>
+            </div>
+            <div class="skill-item">
+                <strong>Databases</strong>
+                <span>PostgreSQL, MySQL, MongoDB, Redis, Database Design & Optimization, Query Performance Tuning</span>
+            </div>
+            <div class="skill-item">
+                <strong>Cloud & DevOps</strong>
+                <span>AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, CI/CD Pipelines, GitHub Actions, Jenkins</span>
+            </div>
+            <div class="skill-item">
+                <strong>Ferramentas & Metodologias</strong>
+                <span>Git/GitHub, VS Code, Postman, Figma, Jira, Agile/Scrum, TDD, Clean Code, SOLID Principles</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">EXPERIÊNCIA PROFISSIONAL</h2>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div class="job-title">Desenvolvedor Full Stack</div>
+                <div class="company">Samson & Delila</div>
+                <div class="date-location">Abril 2024 - Presente | São Paulo, SP</div>
+            </div>
+            <ul>
+                <li>Arquitetei e desenvolvi plataforma e-commerce completa processando <span class="highlight">10.000+ transações mensais</span>, resultando em aumento de <span class="highlight">35% na conversão de vendas</span></li>
+                <li>Implementei sistema de gerenciamento de inventário em tempo real com sincronização multi-canal, reduzindo discrepâncias de estoque em <span class="highlight">85%</span></li>
+                <li>Otimizei performance do frontend utilizando Next.js e lazy loading, alcançando <span class="highlight">95+ no Google PageSpeed Insights</span> (melhoria de 40 pontos)</li>
+                <li>Desenvolvi APIs RESTful escaláveis com Node.js/Express, suportando <span class="highlight">500+ requisições simultâneas</span> com tempo de resposta <span class="highlight">< 200ms</span></li>
+                <li>Estabeleci pipeline CI/CD com GitHub Actions e Docker, reduzindo tempo de deployment de <span class="highlight">2 horas para 15 minutos</span></li>
+                <li>Implementei sistema de autenticação JWT e OAuth 2.0 com criptografia end-to-end, garantindo compliance com <span class="highlight">LGPD</span></li>
+                <li>Liderei migração de infraestrutura para AWS, reduzindo custos operacionais em <span class="highlight">30%</span> e aumentando uptime para <span class="highlight">99.9%</span></li>
+            </ul>
+            <div class="tech-stack">
+                <strong>Tecnologias:</strong> React, Next.js, Node.js, PostgreSQL, AWS (EC2, S3, RDS), Docker, Redis, Stripe API
+            </div>
+        </div>
+
+        <div class="experience-item">
+            <div class="experience-header">
+                <div class="job-title">Desenvolvedor Frontend</div>
+                <div class="company">Freelancer</div>
+                <div class="date-location">Janeiro 2023 - Março 2024 | Remoto</div>
+            </div>
+            <ul>
+                <li>Desenvolvi <span class="highlight">15+ projetos web responsivos</span> para clientes de diversos setores (varejo, saúde, educação), com índice de satisfação de <span class="highlight">98%</span></li>
+                <li>Criei landing pages de alta conversão (<span class="highlight">5-12% conversion rate</span>) utilizando técnicas de UX/UI e otimização SEO</li>
+                <li>Implementei soluções de e-commerce personalizadas integradas com gateways de pagamento (Stripe, PayPal, Mercado Pago)</li>
+                <li>Reduzi tempo de carregamento médio dos sites em <span class="highlight">60%</span> através de otimizações de código e assets</li>
+                <li>Estabeleci sistema de versionamento e documentação técnica para todos os projetos, facilitando manutenção futura</li>
+            </ul>
+            <div class="tech-stack">
+                <strong>Tecnologias:</strong> React, TypeScript, Tailwind CSS, WordPress, Firebase, Vercel
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">PROJETOS EM DESTAQUE</h2>
+
+        <div class="project-item">
+            <div class="project-header">
+                <div class="project-title">Sistema de Gestão Escolar</div>
+                <div class="project-type">Projeto Pessoal | 2024 | <a href="https://github.com/onagbrl" target="_blank">GitHub</a></div>
+            </div>
+            <ul>
+                <li>Plataforma completa para gestão acadêmica com módulos de matrícula, notas, frequência e comunicação escola-família</li>
+                <li>Arquitetura de microserviços com Node.js, PostgreSQL e Redis para cache distribuído</li>
+                <li>Interface responsiva em React com dashboard analítico utilizando Chart.js e D3.js</li>
+                <li>Sistema de notificações em tempo real usando WebSockets (Socket.io)</li>
+                <li><strong>Impacto:</strong> Redução de <span class="highlight">70%</span> no tempo de processos administrativos em testes piloto</li>
+            </ul>
+        </div>
+
+        <div class="project-item">
+            <div class="project-header">
+                <div class="project-title">API de Análise de Sentimentos</div>
+                <div class="project-type">Projeto Acadêmico | 2023 | <a href="https://github.com/onagbrl" target="_blank">GitHub</a></div>
+            </div>
+            <ul>
+                <li>API RESTful para análise de sentimentos em textos utilizando Machine Learning (Python + NLP)</li>
+                <li>Processamento de <span class="highlight">1000+ textos/minuto</span> com <span class="highlight">87% de acurácia</span> usando modelo treinado com TensorFlow</li>
+                <li>Containerização com Docker e deployment em AWS Lambda para escalabilidade automática</li>
+                <li>Documentação completa com Swagger e testes automatizados (cobertura de <span class="highlight">95%</span>)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">FORMAÇÃO ACADÊMICA</h2>
+
+        <div class="education-item">
+            <div class="education-header">
+                <div class="degree-title">Bacharelado em Ciência da Computação</div>
+                <div class="institution">Universidade Cruzeiro do Sul</div>
+                <div class="date-location">2023 - 2026 | São Paulo, SP</div>
+            </div>
+            <ul>
+                <li><strong>Áreas de Foco:</strong> Engenharia de Software, Estruturas de Dados, Algoritmos, Banco de Dados</li>
+                <li>Participante ativo de grupos de estudos em Desenvolvimento Web e Inteligência Artificial</li>
+                <li>Membro do programa de monitoria em Programação Orientada a Objetos</li>
+            </ul>
+        </div>
+
+        <div class="education-item">
+            <div class="education-header">
+                <div class="degree-title">Ensino Médio Completo</div>
+                <div class="institution">Colégio Anita Garibaldi</div>
+                <div class="date-location">2020 - 2022 | São Paulo, SP</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">CERTIFICAÇÕES & CURSOS</h2>
+        <ul class="certifications-list">
+            <li><strong>AWS Certified Cloud Practitioner</strong> - Amazon Web Services <em>(Em Andamento)</em></li>
+            <li><strong>Full Stack Development</strong> - Rocketseat (120h) - 2023</li>
+            <li><strong>JavaScript Algorithms and Data Structures</strong> - freeCodeCamp (300h) - 2023</li>
+            <li><strong>Docker e Kubernetes</strong> - Udemy (40h) - 2024</li>
+            <li><strong>Clean Architecture and Clean Code</strong> - Alura (60h) - 2024</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">IDIOMAS</h2>
+        <div class="languages-grid">
+            <div class="language-item">
+                <strong>Português</strong>
+                <div class="level">NATIVO</div>
+                <div class="description">Fluência completa</div>
+            </div>
+            <div class="language-item">
+                <strong>Inglês</strong>
+                <div class="level">AVANÇADO</div>
+                <div class="description">Leitura, escrita e conversação técnica</div>
+            </div>
+            <div class="language-item">
+                <strong>Espanhol</strong>
+                <div class="level">INTERMEDIÁRIO</div>
+                <div class="description">Leitura e compreensão</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">ATIVIDADES COMPLEMENTARES</h2>
+        <ul class="activities-list">
+            <li>Contribuidor ativo em projetos Open Source no GitHub (<span class="highlight">500+ contribuições em 2024</span>)</li>
+            <li>Participante de Hackathons: Campus Party 2023, Hack for Good 2024 <em>(Top 10)</em></li>
+            <li>Mentor voluntário em programa de inclusão digital para jovens de comunidades</li>
+            <li>Escritor técnico: Blog pessoal sobre desenvolvimento web e boas práticas (<span class="highlight">5k+ leitores mensais</span>)</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">INFORMAÇÕES ADICIONAIS</h2>
+        <div class="additional-info">
+            <p><strong>Disponibilidade:</strong> Imediata para oportunidades presenciais, híbridas ou remotas</p>
+            <p><strong>Mobilidade:</strong> Disponível para viagens e realocação</p>
+            <p><strong>Pretensão Salarial:</strong> A combinar de acordo com a posição e benefícios</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><em>Referências profissionais disponíveis mediante solicitação</em></p>
+        <p>Última atualização: Novembro 2025</p>
+    </div>
+</body>
+</html>

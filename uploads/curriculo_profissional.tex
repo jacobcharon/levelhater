@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% Estilo ModernCV
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Pacotes
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.85]{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% Informações Pessoais
+\name{Onã}{Gabriel Pires da Silva}
+\title{Desenvolvedor Full Stack | Especialista em Cloud Computing \& DevOps}
+\address{Rua Abílio Pinto de Castro, 100}{São Paulo, SP 03640-020}{Brasil}
+\phone[mobile]{+55~(11)~98180-7065}
+\email{onagabrielpires03@gmail.com}
+\social[linkedin]{onã-gabriel-pires-da-silva-6a35a4288}
+\social[github]{onagbrl}
+\extrainfo{18 anos | Brasileiro}
+
+\begin{document}
+
+\makecvtitle
+
+% ================================
+% RESUMO PROFISSIONAL
+% ================================
+\section{Resumo Profissional}
+\cvitem{}{%
+Desenvolvedor Full Stack altamente motivado com sólida experiência em tecnologias modernas de desenvolvimento web e cloud computing. Expertise em arquiteturas escaláveis, microserviços e práticas DevOps. Histórico comprovado de entrega de soluções inovadoras com foco em performance, segurança e experiência do usuário. Profissional proativo com forte capacidade analítica e paixão por resolver problemas complexos através da tecnologia.
+}
+
+% ================================
+% COMPETÊNCIAS TÉCNICAS
+% ================================
+\section{Competências Técnicas}
+
+\cvitem{Linguagens}{%
+\textbf{Avançado:} JavaScript/TypeScript, Python, SQL \\
+\textbf{Intermediário:} HTML5, CSS3, Bash/Shell, Java, C++
+}
+
+\cvitem{Frontend}{%
+React.js, Next.js, Redux, Tailwind CSS, Material-UI, Responsive Design, PWA
+}
+
+\cvitem{Backend}{%
+Node.js, Express.js, NestJS, RESTful APIs, GraphQL, Microservices Architecture
+}
+
+\cvitem{Databases}{%
+PostgreSQL, MySQL, MongoDB, Redis, Database Design \& Optimization
+}
+
+\cvitem{Cloud \& DevOps}{%
+AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, CI/CD Pipelines, GitHub Actions, Jenkins
+}
+
+\cvitem{Ferramentas}{%
+Git/GitHub, VS Code, Postman, Figma, Jira, Trello, Notion
+}
+
+\cvitem{Metodologias}{%
+Agile/Scrum, Test-Driven Development (TDD), Clean Code, SOLID Principles
+}
+
+% ================================
+% EXPERIÊNCIA PROFISSIONAL
+% ================================
+\section{Experiência Profissional}
+
+\cventry{Abr 2024 -- Presente}{Desenvolvedor Full Stack}{Samson \& Delila}{São Paulo, SP}{}{%
+\begin{itemize}
+    \item Arquitetei e desenvolvi plataforma e-commerce completa processando \textbf{10.000+ transações mensais}, resultando em aumento de 35\% na conversão de vendas
+    \item Implementei sistema de gerenciamento de inventário em tempo real com sincronização multi-canal, reduzindo discrepâncias de estoque em 85\%
+    \item Otimizei performance do frontend utilizando Next.js e lazy loading, alcançando \textbf{95+ no Google PageSpeed Insights} (melhoria de 40 pontos)
+    \item Desenvolvi APIs RESTful escaláveis com Node.js/Express, suportando 500+ requisições simultâneas com tempo de resposta < 200ms
+    \item Estabeleci pipeline CI/CD com GitHub Actions e Docker, reduzindo tempo de deployment de 2 horas para 15 minutos
+    \item Implementei sistema de autenticação JWT e OAuth 2.0 com criptografia end-to-end, garantindo compliance com LGPD
+    \item Liderei migração de infraestrutura para AWS, reduzindo custos operacionais em 30\% e aumentando uptime para 99.9\%
+\end{itemize}
+\textbf{Tecnologias:} React, Next.js, Node.js, PostgreSQL, AWS (EC2, S3, RDS), Docker, Redis, Stripe API
+}
+
+\vspace{0.3cm}
+
+\cventry{Jan 2023 -- Mar 2024}{Desenvolvedor Frontend}{Freelancer}{Remoto}{}{%
+\begin{itemize}
+    \item Desenvolvi 15+ projetos web responsivos para clientes de diversos setores (varejo, saúde, educação), com índice de satisfação de 98\%
+    \item Criei landing pages de alta conversão (5-12\% conversion rate) utilizando técnicas de UX/UI e otimização SEO
+    \item Implementei soluções de e-commerce personalizadas integradas com gateways de pagamento (Stripe, PayPal, Mercado Pago)
+    \item Reduzi tempo de carregamento médio dos sites em 60\% através de otimizações de código e assets
+    \item Estabeleci sistema de versionamento e documentação técnica para todos os projetos, facilitando manutenção futura
+\end{itemize}
+\textbf{Tecnologias:} React, TypeScript, Tailwind CSS, WordPress, Firebase, Vercel
+}
+
+% ================================
+% PROJETOS DESTACADOS
+% ================================
+\section{Projetos em Destaque}
+
+\cventry{2024}{Sistema de Gestão Escolar}{Projeto Pessoal}{\href{https://github.com/onagbrl}{GitHub}}{}{%
+\begin{itemize}
+    \item Plataforma completa para gestão acadêmica com módulos de matrícula, notas, frequência e comunicação escola-família
+    \item Arquitetura de microserviços com Node.js, PostgreSQL e Redis para cache distribuído
+    \item Interface responsiva em React com dashboard analítico utilizando Chart.js e D3.js
+    \item Sistema de notificações em tempo real usando WebSockets (Socket.io)
+    \item \textbf{Impacto:} Redução de 70\% no tempo de processos administrativos em testes piloto
+\end{itemize}
+}
+
+\vspace{0.2cm}
+
+\cventry{2023}{API de Análise de Sentimentos}{Projeto Acadêmico}{\href{https://github.com/onagbrl}{GitHub}}{}{%
+\begin{itemize}
+    \item API RESTful para análise de sentimentos em textos utilizando Machine Learning (Python + NLP)
+    \item Processamento de 1000+ textos/minuto com 87\% de acurácia usando modelo treinado com TensorFlow
+    \item Containerização com Docker e deployment em AWS Lambda para escalabilidade automática
+    \item Documentação completa com Swagger e testes automatizados (cobertura de 95\%)
+\end{itemize}
+}
+
+% ================================
+% FORMAÇÃO ACADÊMICA
+% ================================
+\section{Formação Acadêmica}
+
+\cventry{2023 -- 2026}{Bacharelado em Ciência da Computação}{Universidade Cruzeiro do Sul}{São Paulo, SP}{}{%
+\begin{itemize}
+    \item \textbf{Áreas de Foco:} Engenharia de Software, Estruturas de Dados, Algoritmos, Banco de Dados
+    \item Participante ativo de grupos de estudos em Desenvolvimento Web e Inteligência Artificial
+    \item Membro do programa de monitoria em Programação Orientada a Objetos
+\end{itemize}
+}
+
+\cventry{2020 -- 2022}{Ensino Médio Completo}{Colégio Anita Garibaldi}{São Paulo, SP}{}{}
+
+% ================================
+% CERTIFICAÇÕES
+% ================================
+\section{Certificações \& Cursos}
+
+\cvlistitem{\textbf{AWS Certified Cloud Practitioner} -- Amazon Web Services (Em Andamento)}
+\cvlistitem{\textbf{Full Stack Development} -- Rocketseat (120h) -- 2023}
+\cvlistitem{\textbf{JavaScript Algorithms and Data Structures} -- freeCodeCamp (300h) -- 2023}
+\cvlistitem{\textbf{Docker e Kubernetes} -- Udemy (40h) -- 2024}
+\cvlistitem{\textbf{Clean Architecture and Clean Code} -- Alura (60h) -- 2024}
+
+% ================================
+% IDIOMAS
+% ================================
+\section{Idiomas}
+
+\cvitemwithcomment{Português}{Nativo}{Fluência completa}
+\cvitemwithcomment{Inglês}{Avançado}{Leitura, escrita e conversação técnica}
+\cvitemwithcomment{Espanhol}{Intermediário}{Leitura e compreensão}
+
+% ================================
+% ATIVIDADES COMPLEMENTARES
+% ================================
+\section{Atividades Complementares}
+
+\cvlistitem{Contribuidor ativo em projetos Open Source no GitHub (500+ contribuições em 2024)}
+\cvlistitem{Participante de Hackathons: Campus Party 2023, Hack for Good 2024 (Top 10)}
+\cvlistitem{Mentor voluntário em programa de inclusão digital para jovens de comunidades}
+\cvlistitem{Escritor técnico: Blog pessoal sobre desenvolvimento web e boas práticas (5k+ leitores mensais)}
+
+% ================================
+% INFORMAÇÕES ADICIONAIS
+% ================================
+\section{Informações Adicionais}
+
+\cvitem{Disponibilidade}{Imediata para oportunidades presenciais, híbridas ou remotas}
+\cvitem{Mobilidade}{Disponível para viagens e realocação}
+\cvitem{Pretensão Salarial}{A combinar de acordo com a posição e benefícios}
+
+\vspace{0.5cm}
+\begin{center}
+\textit{\small Referências profissionais disponíveis mediante solicitação}
+\end{center}
+
+\end{document}
